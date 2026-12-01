@@ -17,6 +17,7 @@ import { KW } from "./kw.ts";
 import { previewEscape } from "./preview.ts";
 import { checkSupport } from "./sdk.ts";
 import { browser, createUi } from "./ui.ts";
+import { installZhDom } from "./zh-dom.ts";
 
 // A guest page in the preview followed a root-relative link out of
 // /vm/<id>/<port>/ and the server sent this page: back under the prefix,
@@ -45,6 +46,8 @@ KW.ui = ui;
 // the same), so boot.ts finds the terminal's element.
 flushSync(() => createRoot(document.getElementById("root")!).render(<App />));
 initDrop();
+// 界面文案汉化（词典见 zh.ts；未命中的保持英文）
+installZhDom();
 
 async function preflight(): Promise<boolean> {
 	ui.stage("preflight", "active");

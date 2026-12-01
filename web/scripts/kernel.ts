@@ -339,8 +339,8 @@ async function resolve(want?: string): Promise<Resolved> {
 		headers: { ...UA, accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
 	});
 	if (res.ok) {
-		const r = await res.json() as { tag_name: string; published_at: string; assets: { name: string; browser_download_url: string; digest?: string | null }[] };
-		const assets = new Map(r.assets.map((a) => [a.name, { url: a.browser_download_url, sha256: a.digest?.replace(/^sha256:/, "") || undefined }]));
+		const r = await res.json() as { tag_name: string; published_at: string; assets: { name: string; url?: string; browser_download_url: string; digest?: string | null }[] };
+		const assets = new Map(r.assets.map((a) => [a.name, { url: a.url ?? a.browser_download_url, sha256: a.digest?.replace(/^sha256:/, "") || undefined }]));
 		return { tag: r.tag_name, date: r.published_at, assets };
 	}
 	if (res.status === 404) throw new Error(want ? `${REPO} has no release ${want}` : `${REPO} has no releases`);
@@ -369,7 +369,8 @@ async function download(r: Resolved, name: string, why: string): Promise<Uint8Ar
 	const a = r.assets?.get(name);
 	if (r.assets && !a) throw notThisLayout(r.tag, name, why);
 	const url = a?.url ?? `${GITHUB}/${REPO}/releases/download/${r.tag}/${name}`;
-	const res = await fetch(url, { headers: UA });
+	// api.github.com 的资产地址要 application/octet-stream 才回文件（国内 github.com 直连不通）
+	const res = await fetch(url, { headers: { ...UA, accept: "application/octet-stream" } });
 	if (res.status === 404 && !r.assets) throw notThisLayout(r.tag, name, why);
 	if (!res.ok) throw new Error(`${url}: ${res.status} ${res.statusText}`);
 	const bytes = new Uint8Array(await res.arrayBuffer());

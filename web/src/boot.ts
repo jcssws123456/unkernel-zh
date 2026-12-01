@@ -28,6 +28,7 @@
 import "@wterm/dom/src/terminal.css";
 import { WTerm } from "@wterm/dom";
 import { prefetchApkIndexes } from "./apk.ts";
+import { zh } from "./zh.ts";
 import { autoHide } from "./autohide.ts";
 import { AUTO_SUSPEND_HOLD_MS, AutoSuspend, AutoSuspendSkip, LEAVE_OFFER_MS, LEAVE_STAYED_MS, Pause, SuspendSaveError, allowLeave, autoSuspendLabel, pageLeaving, quietStart, resumeAskedFor, resumeChoice, resumedNote, sessionRoom, wantLeavePrompt, type SuspendFacts } from "./autosuspend.ts";
 import { CPUS_ONCE_KEY, GL_DISTROS, INLINE_ONCE_KEY, REPO, UP_ONCE_KEY, dataSizeCap, vkAdapterBlocker } from "./config.ts";
@@ -714,10 +715,10 @@ export function start(): void {
 		held = "";
 	}
 	const took = (ms: number | null | undefined) => (ms != null ? ` ${SGR.dim}(${fmtS(ms)})${SGR.off}` : "");
-	const okLine = (msg: string, ms?: number | null) => `[${SGR.ok}  OK  ${SGR.off}] ${msg}${took(ms)}`;
+	const okLine = (msg: string, ms?: number | null) => `[${SGR.ok}  OK  ${SGR.off}] ${zh(msg)}${took(ms)}`;
 	function status(t: string, color: string, msg: string, ms?: number | null) {
 		if (ui.state() === "error") return; // e.g. a parallel download finishing after a failure
-		hostLine(`[${color}${t}${SGR.off}] ${msg}${took(ms)}`);
+		hostLine(`[${color}${t}${SGR.off}] ${zh(msg)}${took(ms)}`);
 		ui.hostLog(`[boot] ${t.trim()} ${msg}${ms != null ? ` (${fmtS(ms)})` : ""}`);
 	}
 	function ok(msg: string, ms?: number | null) { status("  OK  ", SGR.ok, msg, ms); }
@@ -737,7 +738,7 @@ export function start(): void {
 		live = `[${SGR.busy}${t}${SGR.off}]${a}${b && `${SGR.gray}${b}${SGR.off}`}`;
 		if (!quietResume) write(`\r\x1b[K${live}`);
 	}
-	hostLine(`${SGR.bold}unkernel${SGR.off} ${SGR.dim}· Linux on WebAssembly${SGR.off}\r\n`);
+	hostLine(`${SGR.bold}unkernel${SGR.off} ${SGR.dim}· 浏览器中的 Linux${SGR.off}\r\n`);
 	ok("Checked browser features", ui.stageTime("preflight"));
 
 	// --- console output ------------------------------------------------------------
@@ -755,13 +756,13 @@ export function start(): void {
 	let phase: "boot" | "user" = "boot";
 	let replay = ""; // user-space output during the boot phase, redrawn below the summary
 	// Each step already shows its own time: the summary is the total from page load.
-	const summary = () => `${SGR.dim}Booted in${SGR.off} ${SGR.bold}${fmtS(Date.now() - KW.t0)}${SGR.off}` +
-		(smp ? ` ${SGR.dim}on ${cfg.cpus} CPUs${SGR.off}` : cfg.worker ? ` ${SGR.dim}in a Web Worker${SGR.off}` : "") + "\r\n";
+	const summary = () => `${SGR.dim}启动耗时${SGR.off} ${SGR.bold}${fmtS(Date.now() - KW.t0)}${SGR.off}` +
+		(smp ? ` ${SGR.dim}${cfg.cpus} 核${SGR.off}` : cfg.worker ? ` ${SGR.dim}运行于 Web Worker${SGR.off}` : "") + "\r\n";
 	// Two lines under the summary of a fresh boot: the source (an OSC 8 link,
 	// which wterm opens on Ctrl/⌘-click) and how to open the app launcher.
 	const link = (url: string, text: string) => `\x1b]8;;${url}\x1b\\${text}\x1b]8;;\x1b\\`;
-	const notes = () => [`${SGR.dim}Source${SGR.off}  ${link(REPO, REPO.replace(/^https:\/\//, ""))}`,
-		`${SGR.dim}Apps${SGR.off}    ${cfg.coarse ? "tap the grid in the Dock" : `press ${SGR.bold}${APPLE ? "⌘ K" : `${CHORD}-O`}${SGR.off}`}`];
+	const notes = () => [`${SGR.dim}源码${SGR.off}  ${link(REPO, REPO.replace(/^https:\/\//, ""))}`,
+		`${SGR.dim}应用${SGR.off}    ${cfg.coarse ? "点一下程序坞里的九宫格" : `按 ${SGR.bold}${APPLE ? "⌘ K" : `${CHORD}-O`}${SGR.off}`}`];
 	// Pip, glimmer's seed and the logo (assets/logo.svg), left of the summary
 	// and the notes; left out where the lines would wrap.
 	const PIP_W = PIP.width + 2; // with the gap before the text

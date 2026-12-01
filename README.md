@@ -1,3 +1,14 @@
+> **中文汉化版（非官方 fork）** · [汉化说明](LOCALIZATION.md)
+>
+> 本仓库是 [pithings/unkernel](https://github.com/pithings/unkernel) 的中文界面版本，基于上游 `v0.3.0-261130-3ef745b`。
+> 内核本体一行未改，只汉化 `web/` 前端：新增 `zh.ts`（301 条词条 + 24 条规则）与 `zh-dom.ts`（DOM 运行时翻译），
+> 未命中的字符串保持英文，因此可以直接跟随上游更新。
+> 许可证沿用上游：内核与补丁 GPL-2.0-or-later，`web/` 与 SDK MIT。
+>
+> | 启动页 | 应用启动器 | 设置 |
+> |:---:|:---:|:---:|
+> | ![启动页](docs/zh/boot.png) | ![启动器](docs/zh/launcher.png) | ![设置](docs/zh/settings.png) |
+
 <h1 align="center"><img alt="unkernel" src="assets/logo-wordmark.svg" width="400"></h1>
 
 **A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.**

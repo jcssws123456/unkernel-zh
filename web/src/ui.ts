@@ -227,8 +227,8 @@ export function createUi(cfg: Config) {
 	// ---- boot stages ------------------------------------------------------
 	// Timed here, shown on the terminal by boot.ts and in Copy diagnostics.
 	const STAGES: Array<[string, string]> = [
-		["preflight", "Feature checks"], ["kernel", "Download kernel + root file system"],
-		["compile", "Compile kernel"], ["memory", "Allocate memory"], ["boot", "Kernel boot"], ["userspace", "Start user space"],
+		["preflight", "特性检查"], ["kernel", "下载内核与根文件系统"],
+		["compile", "编译内核"], ["memory", "分配内存"], ["boot", "内核引导"], ["userspace", "启动用户空间"],
 	];
 	const stages: Record<string, Stage> = {};
 	for (const [id, label] of STAGES) stages[id] = { id, label, s: "pending", t0: null, t1: null, detail: "" };
