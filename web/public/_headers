@@ -1,0 +1,5 @@
+# Cloudflare Pages / Netlify 读取此文件设置响应头
+# 这两个头让页面进入「跨域隔离」，从而可以使用 SharedArrayBuffer → 多核（SMP 内核）
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
