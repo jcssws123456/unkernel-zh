@@ -203,7 +203,7 @@ WEB_FAIL
 https://你的域名/?wisp=wss://你的代理地址/
 ```
 
-这一步本仓库尚未包含。
+完整做法（VPS / 本机隧道 / Cloudflare Worker 三种）见 **[WISP.md](WISP.md)**。
 
 ---
 
