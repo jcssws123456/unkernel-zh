@@ -1,4 +1,4 @@
-> **中文汉化版（非官方 fork）** · **[📖 中文使用说明 / 安装说明](README.zh-CN.md)** · [汉化改动说明](LOCALIZATION.md)
+> **中文汉化版（非官方 fork）** · **🌐 [在线体验](https://unkernel-zh.pages.dev/)** · **[📖 中文使用说明](README.zh-CN.md)** · [🚀 部署教程](DEPLOY.md) · [汉化改动说明](LOCALIZATION.md)
 >
 > 本仓库是 [pithings/unkernel](https://github.com/pithings/unkernel) 的中文界面版本，基于上游 `v0.3.0-261130-3ef745b`。
 > 内核本体一行未改，只汉化 `web/` 前端：新增 `zh.ts`（301 条词条 + 24 条规则）与 `zh-dom.ts`（DOM 运行时翻译），
